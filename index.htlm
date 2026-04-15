@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pra você 🤍</title>
+  <style>
+    :root {
+      --bg1: #fff4f9;
+      --bg2: #ffe7f1;
+      --panel: rgba(255, 255, 255, 0.78);
+      --panel-strong: rgba(255, 255, 255, 0.94);
+      --text: #2c2230;
+      --muted: #7f6d7d;
+      --accent: #ff6fb1;
+      --accent2: #ff9ecb;
+      --shadow: 0 22px 60px rgba(255, 111, 177, 0.18);
+      --line: rgba(255, 111, 177, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.95) 0%, transparent 32%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .topline {
+      text-align: center;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.2px;
+    }
+
+    .shell {
+      position: relative;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.54);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,0.9), transparent 16%),
+        radial-gradient(circle at 88% 8%, rgba(255,255,255,0.7), transparent 14%),
+        radial-gradient(circle at 88% 92%, rgba(255,255,255,0.45), transparent 16%);
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      padding: 22px 18px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.48));
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 111, 177, 0.10);
+      color: #bd2f74;
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.5rem, 4.4vw, 2.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 58ch;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    .progress {
+      margin-top: 14px;
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 111, 177, 0.10);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .45s ease;
+    }
+
+    .content {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+      transition: opacity .38s ease, transform .38s ease;
+      background: var(--panel-strong);
+      border: 1px solid rgba(255, 111, 177, 0.14);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 24px rgba(31, 21, 34, 0.05);
+    }
+
+    .card.show { display: block; }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: #b13b76;
+      font-weight: 800;
+      font-size: 0.80rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .quote {
+      font-size: clamp(1rem, 2.9vw, 1.12rem);
+      line-height: 1.75;
+      color: #372b3b;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .finalArea {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 0 2px;
+    }
+
+    .tiny {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 14px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease, filter .2s ease;
+      min-height: 52px;
+    }
+
+    button:active { transform: scale(0.985); }
+
+    .primary {
+      color: white;
+      background: linear-gradient(135deg, var(--accent), #ff8ac0);
+      box-shadow: 0 12px 26px rgba(255, 111, 177, 0.28);
+    }
+
+    .primary:hover { filter: brightness(1.03); }
+
+    .ghost, .secret {
+      color: #6d4960;
+      background: #fff;
+      border: 1px solid rgba(255, 111, 177, 0.18);
+    }
+
+    .secret {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .reaction {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 111, 177, 0.12);
+      color: #b02f72;
+      font-weight: 800;
+      animation: pop .45s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: translateY(6px) scale(0.98); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 10px 18px 18px;
+    }
+
+    .sparkle {
+      display: inline-block;
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .hero { padding: 18px 14px 16px; }
+      .content { padding: 14px; }
+      .card { padding: 16px 15px 14px; border-radius: 20px; }
+      .buttons { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topline">toque na tela para avançar • versão leve e fofa para mobile ✨</div>
+
+    <section class="shell" aria-label="Cartinha com blocos progressivos">
+      <header class="hero">
+        <div class="badge"><span class="sparkle">🤍</span> cartinha especial</div>
+        <h1>pra minha baby</h1>
+        <p class="subtitle">cada parte aparece aos poucos, com animação suave e um final que depende da resposta.</p>
+        <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      </header>
+
+      <main class="content">
+        <article class="card show visible" id="card0">
+          <div class="label">Tela 1</div>
+          <p class="quote">De: seu garoto
+Pra: minha baby 🤍</p>
+        </article>
+
+        <article class="card" id="card1"><div class="label">Tela 2</div><p class="quote">eu fiquei pensando um tempo antes de escrever isso…
+e mesmo assim eu ainda n sei direito como começar</p></article>
+        <article class="card" id="card2"><div class="label">Tela 3</div><p class="quote">porque quando é sobre vc, nunca sai organizado
+nunca sai perfeito…
+sai meio bagunçado msm, mas é sincero</p></article>
+        <article class="card" id="card3"><div class="label">Tela 4</div><p class="quote">vc virou alguém muito importante pra mim
+sem eu perceber direito quando isso aconteceu</p></article>
+        <article class="card" id="card4"><div class="label">Tela 5</div><p class="quote">foi tipo… aos poucos, sabe?
+quando eu vi, já era eu pensando em vc do nada</p></article>
+        <article class="card" id="card5"><div class="label">Tela 6</div><p class="quote">eu gosto muito de vc, de verdade
+não é só pelo que vc fala…
+é pelo jeito</p></article>
+        <article class="card" id="card6"><div class="label">Tela 7</div><p class="quote">pela forma que vc me trata
+pela forma que vc me faz sentir</p></article>
+        <article class="card" id="card7"><div class="label">Tela 8</div><p class="quote">tem dias que eu tô com a cabeça cheia
+meio perdido…
+e falar contigo já muda alguma coisa</p></article>
+        <article class="card" id="card8"><div class="label">Tela 9</div><p class="quote">não resolve tudo
+mas fica mais leve…
+e isso pra mim já significa muito</p></article>
+        <article class="card" id="card9"><div class="label">Tela 10</div><p class="quote">eu n sei explicar bonito igual vc
+mas eu sinto de um jeito que pesa, entende?</p></article>
+        <article class="card" id="card10"><div class="label">Tela 11</div><p class="quote">não é algo raso
+nem de momento…
+é algo verdadeiro :3</p></article>
+        <article class="card" id="card11"><div class="label">Tela 12</div><p class="quote">eu gosto do jeito que a gente é
+sem precisar fingir
+sem precisar forçar</p></article>
+        <article class="card" id="card12"><div class="label">Tela 13</div><p class="quote">só sendo…
+e mesmo assim dando certo</p></article>
+        <article class="card" id="card13"><div class="label">Tela 14</div><p class="quote">eu também tenho meus medos
+minhas confusões…</p></article>
+        <article class="card" id="card14"><div class="label">Tela 15</div><p class="quote">mas mesmo assim, eu continuo aqui
+porque eu escolho vc</p></article>
+        <article class="card" id="card15"><div class="label">Tela 16</div><p class="quote">eu escolho continuar falando contigo
+escolho te conhecer mais
+escolho tentar</p></article>
+        <article class="card" id="card16"><div class="label">Tela 17</div><p class="quote">msm sem saber tudo que pode acontecer</p></article>
+        <article class="card" id="card17"><div class="label">Tela 18</div><p class="quote">eu n quero algo que começa forte
+e acaba do nada</p></article>
+        <article class="card" id="card18"><div class="label">Tela 19</div><p class="quote">quero algo que cresce
+que fica mais forte com o tempo</p></article>
+        <article class="card" id="card19"><div class="label">Tela 20</div><p class="quote">quero vc nos dias bons
+mas principalmente nos dias ruins</p></article>
+        <article class="card" id="card20"><div class="label">Tela 21</div><p class="quote">porque é aí que dá pra ver o que é de verdade</p></article>
+        <article class="card" id="card21"><div class="label">Tela 22</div><p class="quote">vc é alguém que me marcou
+de um jeito diferente</p></article>
+        <article class="card" id="card22"><div class="label">Tela 23</div><p class="quote">e eu n falo isso fácil</p></article>
+
+        <article class="card" id="card23">
+          <div class="label">Tela final 🔥</div>
+          <p class="quote">eu n sei até onde isso vai dar…
+nem o que o futuro nos espera
+
+mas…
+
+se tem uma coisa que eu sei
+
+é que eu sempre vou te amar</p>
+
+          <div class="finalArea" id="finalArea">
+            <div class="tiny">👉 aceita tentar cmg?</div>
+
+            <div class="buttons">
+              <button class="primary" id="yesBtn">Sim 🤍</button>
+              <button class="ghost" id="noBtn">óbvio né 🙄</button>
+            </div>
+
+            <button class="secret" id="secretBtn">segredo 🤫</button>
+
+            <div class="reaction" id="reaction">awnnnn, q fofinha 🤍</div>
+          </div>
+        </article>
+      </main>
+
+      <div class="footer">toque na tela para avançar, ou deixe rodando sozinho ✨</div>
+    </section>
+  </div>
+
+  <script>
+    const cards = [...document.querySelectorAll('.card')];
+    const bar = document.getElementById('bar');
+    const finalArea = document.getElementById('finalArea');
+    const reaction = document.getElementById('reaction');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const secretBtn = document.getElementById('secretBtn');
+
+    let index = 0;
+    let lock = false;
+    const total = cards.length;
+
+    function updateBar() {
+      const pct = Math.min((index / (total - 1)) * 100, 100);
+      bar.style.width = pct + '%';
+    }
+
+    function showCard(i) {
+      if (i < 0 || i >= total || lock) return;
+      lock = true;
+      const card = cards[i];
+      card.classList.add('show');
+      requestAnimationFrame(() => card.classList.add('visible'));
+      updateBar();
+
+      setTimeout(() => {
+        lock = false;
+        if (i === total - 1) {
+          finalArea.style.display = 'block';
+        }
+      }, 300);
+    }
+
+    function next() {
+      if (index < total - 1) {
+        index += 1;
+        showCard(index);
+      }
+    }
+
+    const autoTimer = setInterval(() => {
+      if (index < total - 1) next();
+      else clearInterval(autoTimer);
+    }, 650);
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      next();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') next();
+    });
+
+    yesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      reaction.textContent = 'awnnnn, q fofinha 🤍';
+      reaction.style.display = 'block';
+      yesBtn.textContent = 'aaaaaaaaa 🤍';
+      noBtn.disabled = true;
+      noBtn.style.opacity = '0.55';
+    });
+
+    noBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      reaction.textContent = 'kkk eu já imaginava 🤍';
+      reaction.style.display = 'block';
+      noBtn.textContent = 'kkk sabia 😭💗';
+    });
+
+    const secretMessages = [
+      'Certeza que você quer saber?',
+      'Certeza mesmo?',
+      'Blz, clica +1 vez pra saber',
+      'Nadinha 😅'
+    ];
+    let secretStep = 0;
+
+    if (secretBtn) {
+      secretBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        reaction.style.display = 'block';
+        reaction.textContent = secretMessages[secretStep];
+
+        secretBtn.textContent = secretMessages[secretStep];
+        secretStep += 1;
+
+        if (secretStep >= secretMessages.length) {
+          secretBtn.disabled = true;
+          secretBtn.style.opacity = '0.72';
+          secretBtn.textContent = 'Nadinha 😅';
+        }
+      });
+    }
+
+    updateBar();
+  </script>
+</body>
+</html>
